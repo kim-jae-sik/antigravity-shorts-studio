@@ -3,34 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OAuth Callback — AntigravityShortsAPI</title>
+  <title>Antigravity Shorts Studio — OAuth Authorization</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0e14; color: #e6edf3; line-height: 1.6; }
-    header { border-bottom: 1px solid #262e3d; padding: 14px 24px; }
+    header { border-bottom: 1px solid #262e3d; padding: 14px 24px; background: #121722; }
     .nav { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 10px; color: #e6edf3; text-decoration: none; font-weight: 700; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
     main { max-width: 760px; margin: 48px auto; padding: 0 24px; }
     .box { background: #141923; border: 1px solid #262e3d; border-radius: 12px; padding: 24px; }
     pre { background: #0d1117; border: 1px solid #262e3d; padding: 14px; border-radius: 8px; word-break: break-all; white-space: pre-wrap; color: #7ee787; }
+    footer { max-width: 760px; margin: 32px auto; padding: 0 24px; color: #8b949e; font-size: 13px; display: flex; justify-content: space-between; }
+    footer a { color: #8b949e; text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="index.html"><img src="icon.png" alt="Logo"><span>AntigravityShortsAPI</span></a>
-      <a href="index.html" style="color:#8b949e; text-decoration:none; font-size:14px;">Back to Home</a>
+      <a class="brand" href="index.html"><img src="icon.png" alt="Antigravity Shorts Studio Logo"><span>Antigravity Shorts Studio</span></a>
+      <a href="index.html" style="color:#8b949e; text-decoration:none; font-size:14px;">Back to Antigravity Shorts Studio</a>
     </div>
   </header>
   <main>
     <div class="box">
-      <h1 style="margin-top:0;">TikTok OAuth Authorization Callback</h1>
-      <p style="color:#8b949e;">Copy the authorization code below into your AntigravityShortsAPI Publishing Studio to complete account connection:</p>
+      <h1 style="margin-top:0;">Antigravity Shorts Studio — OAuth Authorization</h1>
+      <p style="color:#8b949e;">Copy the authorization code below into Antigravity Shorts Studio to complete your creator account connection:</p>
       <pre id="codeBox">Waiting for authorization code...</pre>
     </div>
   </main>
+  <footer>
+    <span>&copy; 2026 Antigravity Shorts Studio</span>
+    <span><a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></span>
+  </footer>
   <script>
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
@@ -38,7 +44,7 @@
     const box = document.getElementById('codeBox');
     if (code) { box.textContent = code; }
     else if (err) { box.textContent = 'Error: ' + err + ' — ' + (params.get('error_description') || ''); }
-    else { box.textContent = 'No authorization code present in URL. Start OAuth from AntigravityShortsAPI Studio.'; }
+    else { box.textContent = 'No authorization code present in URL. Start OAuth from Antigravity Shorts Studio.'; }
   </script>
 </body>
 </html>
