@@ -1,414 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antigravity Shorts Studio — Short-Form Video Publishing Platform</title>
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Shorts Studio — Short-Form Video Creator Workspace</title>
+  <link rel="icon" type="image/png" href="icon.png" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #121722;
-      --card: #161c29;
-      --border: #262f42;
-      --text: #e8eef5;
-      --muted: #8f9bb0;
-      --accent: #fe2c55;
-      --accent-hover: #e52248;
-      --teal: #25f4ee;
-      --green: #2ea043;
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-dark: #0f766e;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --err: #ef4444;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-    header { border-bottom: 1px solid var(--border); background: rgba(11,14,20,0.96); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
-    .nav { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; }
-    .brand img { width: 36px; height: 36px; border-radius: 8px; }
-    .tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
-    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: var(--accent); color: #fff; }
-    .nav-legal { display: flex; gap: 16px; font-size: 13px; }
-    .nav-legal a { color: var(--muted); text-decoration: none; }
-    .nav-legal a:hover { color: var(--text); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 20; }
+    .topbar { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); }
+    .brand-title { font-weight: 700; font-size: 1.08rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .top-nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .top-nav a:hover, .top-nav a.active { color: var(--accent); }
+    .btn { background: var(--accent); color: #042f2e; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
-    .view { display: none; }
-    .view.active { display: block; }
+    .workspace { max-width: 1280px; width: 100%; margin: 20px auto; padding: 0 20px; flex: 1; display: grid; grid-template-columns: 230px 1fr; gap: 20px; }
+    @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; height: fit-content; }
+    .side-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 10px 8px 8px; }
+    .tab-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--muted); padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 0.92rem; font-weight: 500; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .tab-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .tab-btn.active { background: rgba(45, 212, 191, 0.12); border-color: rgba(45, 212, 191, 0.35); color: var(--accent); font-weight: 600; }
+    .badge { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: var(--card); color: var(--muted); }
+    .tab-btn.active .badge { background: rgba(45, 212, 191, 0.2); color: var(--accent); }
 
-    .hero-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; background: linear-gradient(135deg, #161c29 0%, #1b1626 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; }
-    .hero-bar h1 { margin: 0 0 6px; font-size: 26px; }
-    .hero-bar p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .main-pane { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], textarea, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 0.94rem; }
+    textarea { resize: vertical; min-height: 140px; line-height: 1.55; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .stats-grid { grid-template-columns: 1fr; } }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
-    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 28px; font-weight: 700; margin: 6px 0 4px; }
-    .stat-sub { font-size: 12px; color: var(--teal); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    @media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .metric .k { font-size: 0.78rem; color: var(--muted); }
+    .metric .v { font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .metric .v.ok { color: var(--ok); }
+    .metric .v.warn { color: var(--warn); }
+    .metric .v.err { color: var(--err); }
 
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
-    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
-    .card h2, .card h3 { margin: 0 0 12px; }
-    .card h2 { font-size: 19px; }
-    .card h3 { font-size: 16px; }
+    .dropzone { border: 2px dashed var(--border); border-radius: 12px; padding: 32px 20px; text-align: center; background: rgba(15, 23, 42, 0.6); cursor: pointer; transition: border-color 0.2s; }
+    .dropzone:hover { border-color: var(--accent); }
+    .check-list { list-style: none; padding: 0; margin: 16px 0 0; }
+    .check-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+    .pill { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill.pass { background: rgba(34, 197, 94, 0.16); color: var(--ok); }
+    .pill.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .pill.fail { background: rgba(239, 68, 68, 0.16); color: var(--err); }
 
-    .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: none; cursor: pointer; }
-    .btn:hover { background: var(--accent-hover); }
-    .btn.secondary { background: #1f2738; border: 1px solid var(--border); color: var(--text); }
-    .btn.secondary:hover { background: #283247; }
-    .btn.sm { padding: 6px 12px; font-size: 12px; }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { background: rgba(45, 212, 191, 0.12); color: var(--accent); border: 1px solid rgba(45, 212, 191, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; }
+    .chip.dup { background: rgba(239, 68, 68, 0.15); color: var(--err); border-color: rgba(239, 68, 68, 0.4); }
 
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #cfd8e3; }
-    input[type="text"], input[type="datetime-local"], input[type="file"], select, textarea {
-      width: 100%; background: #0d111a; border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px;
-    }
-    .toggles { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; }
-    .toggles label { display: flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; cursor: pointer; }
-    .notice { background: #182132; border-left: 3px solid var(--teal); padding: 12px 14px; font-size: 13px; color: #d5dfeb; border-radius: 6px; margin-bottom: 16px; }
+    .queue-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .code-box { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.82rem; color: #a5f3fc; overflow-x: auto; white-space: pre-wrap; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
-    .video-preview-wrap { background: #090c12; border: 1px dashed var(--border); border-radius: 12px; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; margin-bottom: 14px; }
-    .video-preview-wrap video { max-width: 100%; max-height: 360px; border-radius: 8px; display: none; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .badge.live { background: rgba(46,160,67,0.18); color: #56d364; border: 1px solid rgba(46,160,67,0.4); }
-    .badge.queued { background: rgba(37,244,238,0.12); color: var(--teal); border: 1px solid rgba(37,244,238,0.35); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
-
-    .status-toast { background: #0d111a; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #7ee787; margin-top: 12px; display: none; }
-
-    footer { border-top: 1px solid var(--border); padding: 28px 24px; color: var(--muted); font-size: 13px; background: var(--surface); }
-    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--text); }
+    footer { background: var(--panel); border-top: 1px solid var(--border); padding: 18px 24px; margin-top: 28px; }
+    .foot { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: var(--muted); }
+    .foot a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    .foot a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
-    <nav class="nav">
+    <div class="topbar">
       <a class="brand" href="index.html">
-        <img src="icon.png" alt="Antigravity Shorts Studio Logo">
-        <span>Antigravity Shorts Studio</span>
+        <img src="icon.png" alt="Antigravity Shorts Studio" />
+        <div>
+          <div class="brand-title">Antigravity Shorts Studio</div>
+          <div class="brand-sub">Vertical Video Script, Spec Validator &amp; TikTok Publishing Workspace</div>
+        </div>
       </a>
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
-        <button class="tab-btn" onclick="switchTab('composer', this)">Video Composer</button>
-        <button class="tab-btn" onclick="switchTab('queue', this)">Publish Queue</button>
-        <button class="tab-btn" onclick="switchTab('channels', this)">Channels &amp; Support</button>
-      </div>
-      <div class="nav-legal">
+      <nav class="top-nav">
+        <a href="index.html" class="active">Workspace</a>
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>
-      </div>
-    </nav>
+        <button class="btn" onclick="switchTab('publish')">Connect TikTok</button>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- TAB 1: DASHBOARD -->
-    <section id="view-dashboard" class="view active">
-      <div class="hero-bar">
-        <div>
-          <h1>Antigravity Shorts Studio</h1>
-          <p>Production short-form video publishing studio for educational creators. Organize architecture, engineering, history, and everyday science vertical videos and publish directly to authorized creator accounts with full privacy and interaction controls.</p>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="switchTab('composer', document.querySelectorAll('.tab-btn')[1])">+ New Short Video</button>
-          <button class="btn secondary" onclick="switchTab('queue', document.querySelectorAll('.tab-btn')[2])">View Publish Queue</button>
-        </div>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-label">Creator Tools</div>
+      <button class="tab-btn active" data-tab="editor" onclick="switchTab('editor')">
+        <span>1. Script &amp; Caption</span><span class="badge">Live</span>
+      </button>
+      <button class="tab-btn" data-tab="hashtags" onclick="switchTab('hashtags')">
+        <span>2. Hashtag Validator</span><span class="badge" id="sideTagCount">0</span>
+      </button>
+      <button class="tab-btn" data-tab="inspector" onclick="switchTab('inspector')">
+        <span>3. Video Spec Check</span><span class="badge">9:16</span>
+      </button>
+      <button class="tab-btn" data-tab="publish" onclick="switchTab('publish')">
+        <span>4. TikTok Publish Queue</span><span class="badge" id="sideQueueCount">0</span>
+      </button>
+
+      <div class="side-label" style="margin-top: 18px;">Legal &amp; Support</div>
+      <div style="padding: 6px 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.6;">
+        Operated by <strong>Jaesik Kim</strong>.<br />
+        <a href="privacy.html" style="color: var(--accent);">Privacy Policy</a> &middot;
+        <a href="terms.html" style="color: var(--accent);">Terms of Service</a>
       </div>
+    </aside>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Managed Channels</div>
-          <div class="stat-val">5</div>
-          <div class="stat-sub">Architecture · Engineering · History</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Videos in Queue</div>
-          <div class="stat-val" id="statQueueCount">3</div>
-          <div class="stat-sub">Ready for direct publishing</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Format Compliance</div>
-          <div class="stat-val">9:16</div>
-          <div class="stat-sub">1080&times;1920 MP4 · 60 FPS</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Publishing Workflow</div>
-          <div class="stat-val">OAuth 2.0</div>
-          <div class="stat-sub">Explicit creator consent</div>
-        </div>
-      </div>
+    <main class="main-pane">
+      <!-- TAB 1: SCRIPT & CAPTION EDITOR -->
+      <section id="panel-editor" class="panel active">
+        <h2>Script &amp; Caption Editor</h2>
+        <p class="desc">Draft your 60-second vertical narration and TikTok caption. Reading pace and character limits update in real time — no account required.</p>
 
-      <div class="grid-2">
-        <div class="card">
-          <h2>Recent Publishing Activity</h2>
-          <table>
-            <thead>
-              <tr><th>Episode</th><th>Channel</th><th>Privacy</th><th>Status</th></tr>
-            </thead>
-            <tbody id="dashRecentBody"></tbody>
-          </table>
-        </div>
-        <div class="card">
-          <h2>Creator Publishing Standards</h2>
-          <p style="color:var(--muted); font-size:14px; margin-top:0;">Antigravity Shorts Studio enforces transparent creator controls before every upload:</p>
-          <ul style="color:#cfd8e3; font-size:14px; padding-left:18px; margin:12px 0 18px;">
-            <li><strong>OAuth 2.0 Authentication:</strong> Creators explicitly authorize each channel via Login Kit.</li>
-            <li><strong>Creator Info Verification:</strong> Account privacy options and interaction limits are fetched before posting.</li>
-            <li><strong>Explicit Privacy Selection:</strong> Creators select Public, Friends, or Private for every video.</li>
-            <li><strong>Music Usage Confirmation:</strong> Confirmed prior to direct publication or inbox draft upload.</li>
-          </ul>
-          <a class="btn secondary sm" href="privacy.html">Read Antigravity Shorts Studio Privacy Policy</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: VIDEO COMPOSER -->
-    <section id="view-composer" class="view">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Compose Short-Form Video Post</h2>
-          <label for="cChannel">Target Creator Channel</label>
-          <select id="cChannel">
-            <option value="BuildCraft">BuildCraft — Architecture &amp; Construction</option>
-            <option value="Engineering 1">Engineering 1 — Mechanical &amp; Civil</option>
-            <option value="History Vault">History Vault — Ancient &amp; World History</option>
-            <option value="Everyday Science">Everyday Science — Physics &amp; Psychology</option>
-            <option value="Global Shorts">Global Shorts — International English Edition</option>
-          </select>
-
-          <label for="cTitle">Video Title / Caption &amp; Hashtags</label>
-          <textarea id="cTitle" rows="3" maxlength="2200" oninput="updateCharCount()" placeholder="Enter your video caption and hashtags...">How Ancient Roman Concrete Heals Itself Over 2,000 Years #engineering #architecture #shorts</textarea>
-          <div style="font-size:12px; color:var(--muted); margin-top:-10px; margin-bottom:14px; text-align:right;"><span id="charCount">91</span> / 2200</div>
-
-          <label for="cPrivacy">Privacy Level (Required)</label>
-          <select id="cPrivacy">
-            <option value="">-- Select Privacy Level --</option>
-            <option value="PUBLIC_TO_EVERYONE">Public to Everyone</option>
-            <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Follow)</option>
-            <option value="SELF_ONLY">Only Me (Private)</option>
-          </select>
-
-          <label>Allow Viewers To (Unchecked by Default)</label>
-          <div class="toggles">
-            <label><input type="checkbox" id="cComment"> Comment</label>
-            <label><input type="checkbox" id="cDuet"> Duet</label>
-            <label><input type="checkbox" id="cStitch"> Stitch</label>
+        <div class="grid-2">
+          <div>
+            <label for="epTitle">Video Title / Episode Name</label>
+            <input type="text" id="epTitle" placeholder="e.g., How Suspension Bridges Survive Hurricane Winds" value="How Suspension Bridges Survive Hurricane Winds" oninput="updateEditorMetrics()" />
           </div>
-
-          <label for="cSchedule">Publish Schedule (Optional)</label>
-          <input type="datetime-local" id="cSchedule">
-
-          <div class="notice">
-            By publishing, you confirm that your video complies with applicable Community Guidelines and Music Usage Confirmation requirements.
+          <div>
+            <label for="pacingWpm">Narration Speed (Words / min)</label>
+            <select id="pacingWpm" onchange="updateEditorMetrics()">
+              <option value="130">130 WPM (Calm Documentary)</option>
+              <option value="145" selected>145 WPM (Standard Shorts)</option>
+              <option value="165">165 WPM (Fast Hook)</option>
+            </select>
           </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn" type="button" onclick="addToQueue('Direct Post')">Add to Publish Queue</button>
-            <button class="btn secondary" type="button" onclick="addToQueue('Inbox Draft')">Save as Draft</button>
-          </div>
-          <div id="composerToast" class="status-toast"></div>
         </div>
 
-        <div class="card">
-          <h2>Local MP4 Video Preview</h2>
-          <label for="cFile">Select Vertical Video (.mp4 / .mov)</label>
-          <input type="file" id="cFile" accept="video/mp4,video/quicktime" onchange="loadVideoPreview(event)">
-          <div class="video-preview-wrap">
-            <video id="videoPlayer" controls playsinline></video>
-            <div id="videoPlaceholder" style="color:var(--muted); font-size:13px;">
-              Select a local 9:16 MP4 file to inspect playback, duration, and resolution directly in your browser before publishing.
+        <div style="margin-top: 14px;">
+          <label for="scriptText">Narration Script (Target: 45–58 seconds)</label>
+          <textarea id="scriptText" oninput="updateEditorMetrics()" placeholder="Write or paste your short-form video narration script...">Why didn't this steel bridge snap during a 160 km/h typhoon? Most people think bridges stay standing by being completely rigid. In reality, stiffness is the enemy. Engineers shape the road deck like an airplane wing so wind flows smoothly around it instead of pushing it upward. Hidden inside the cables are tuned mass dampers that absorb resonance before it builds. That is how modern mega-bridges bend without breaking.</textarea>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label for="captionText">TikTok Post Caption (Max 2,200 characters)</label>
+          <textarea id="captionText" style="min-height: 90px;" oninput="updateEditorMetrics(); analyzeHashtags();" placeholder="Write your TikTok caption and hashtags...">Why mega-bridges bend instead of snapping in hurricane winds. #engineering #architecture #shorts #science #bridges</textarea>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="k">Script Words</div><div class="v" id="mWords">0</div></div>
+          <div class="metric"><div class="k">Est. Duration</div><div class="v" id="mDur">0s</div></div>
+          <div class="metric"><div class="k">Caption Length</div><div class="v" id="mCap">0 / 2200</div></div>
+          <div class="metric"><div class="k">Pacing Status</div><div class="v ok" id="mStatus">Optimal</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="addToQueue()">Save Draft to Publish Queue</button>
+          <button class="btn btn-ghost" onclick="loadSample()">Load Sample Script</button>
+          <button class="btn btn-ghost" onclick="copyCaption()">Copy Caption</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: HASHTAG & METADATA VALIDATOR -->
+      <section id="panel-hashtags" class="panel">
+        <h2>Hashtag &amp; Metadata Validator</h2>
+        <p class="desc">Automatically extracts hashtags from your caption, detects duplicates, and validates TikTok Content Posting API disclosure settings.</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="privacyLevel">TikTok Privacy Level</label>
+            <select id="privacyLevel" onchange="renderPayloadPreview()">
+              <option value="PUBLIC_TO_EVERYONE" selected>Public to Everyone</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+              <option value="SELF_ONLY">Private (Only Me)</option>
+            </select>
+          </div>
+          <div>
+            <label for="interactionOpts">Interaction Controls</label>
+            <div style="display:flex; gap:14px; padding-top:8px; font-size:0.9rem;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optComment" checked onchange="renderPayloadPreview()"> Comments</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optDuet" checked onchange="renderPayloadPreview()"> Duet</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optStitch" checked onchange="renderPayloadPreview()"> Stitch</label>
             </div>
           </div>
-          <div id="videoMeta" style="font-size:12px; color:var(--muted);">No video file selected.</div>
         </div>
-      </div>
-    </section>
 
-    <!-- TAB 3: PUBLISH QUEUE -->
-    <section id="view-queue" class="view">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <h2 style="margin:0;">Scheduled &amp; Published Queue</h2>
-          <button class="btn sm" onclick="switchTab('composer', document.querySelectorAll('.tab-btn')[1])">+ Compose New Post</button>
+        <div style="margin-top: 16px;">
+          <label>Detected Hashtags</label>
+          <div id="tagChips" class="tag-chips"></div>
         </div>
-        <table>
-          <thead>
-            <tr><th>Title / Caption</th><th>Channel</th><th>Mode</th><th>Privacy</th><th>Status</th><th>Action</th></tr>
-          </thead>
-          <tbody id="queueTableBody"></tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- TAB 4: CHANNELS & SUPPORT -->
-    <section id="view-channels" class="view">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Connected Educational Channels</h2>
-          <table>
-            <thead><tr><th>Channel</th><th>Category</th><th>Format</th></tr></thead>
-            <tbody>
-              <tr><td><strong>BuildCraft</strong></td><td>Architecture &amp; Construction</td><td>9:16 Vertical Shorts</td></tr>
-              <tr><td><strong>Engineering 1</strong></td><td>Mechanical &amp; Civil Engineering</td><td>9:16 Vertical Shorts</td></tr>
-              <tr><td><strong>History Vault</strong></td><td>Historical Mysteries &amp; Archives</td><td>9:16 Vertical Shorts</td></tr>
-              <tr><td><strong>Everyday Science</strong></td><td>Everyday Physics &amp; Psychology</td><td>9:16 Vertical Shorts</td></tr>
-              <tr><td><strong>Global Shorts</strong></td><td>International English Editions</td><td>9:16 Vertical Shorts</td></tr>
-            </tbody>
-          </table>
+        <ul class="check-list" id="tagChecks"></ul>
+      </section>
+
+      <!-- TAB 3: LOCAL VIDEO SPEC INSPECTOR -->
+      <section id="panel-inspector" class="panel">
+        <h2>Local Video Spec Inspector (100% Client-Side)</h2>
+        <p class="desc">Select any local <code>.mp4</code> or <code>.mov</code> file to verify TikTok vertical video specifications (9:16 aspect ratio, resolution, duration, and file size) directly in your browser. Files never leave your device.</p>
+
+        <div class="dropzone" onclick="document.getElementById('videoInput').click()">
+          <input type="file" id="videoInput" accept="video/mp4,video/quicktime,video/webm" style="display:none" onchange="inspectVideo(this.files[0])" />
+          <div style="font-size: 1.05rem; font-weight: 600; margin-bottom: 6px;">Click to select an MP4 / MOV video file</div>
+          <div style="font-size: 0.86rem; color: var(--muted);">Instant browser-side metadata inspection (no upload required)</div>
         </div>
-        <div class="card">
-          <h2>OAuth 2.0 &amp; Support</h2>
-          <p style="color:var(--muted); font-size:14px; margin-top:0;">Antigravity Shorts Studio uses OAuth 2.0 authorization with minimal scopes (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>). Creators can revoke access at any time from their connected account settings.</p>
-          <p style="font-size:14px;"><strong>Official Support:</strong> <a href="mailto:worldkjs67@gmail.com" style="color:var(--teal);">worldkjs67@gmail.com</a></p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-            <a class="btn secondary sm" href="terms.html">Antigravity Shorts Studio Terms of Service</a>
-            <a class="btn secondary sm" href="privacy.html">Antigravity Shorts Studio Privacy Policy</a>
-            <a class="btn secondary sm" href="callback.html">OAuth Callback Page</a>
+
+        <ul class="check-list" id="videoChecks">
+          <li><span>Waiting for a video file...</span><span class="pill warn">Ready</span></li>
+        </ul>
+      </section>
+
+      <!-- TAB 4: TIKTOK PUBLISH QUEUE & OAUTH -->
+      <section id="panel-publish" class="panel">
+        <h2>TikTok Direct Post Queue &amp; OAuth 2.0</h2>
+        <p class="desc">Manage your prepared drafts and inspect the official TikTok Content Posting API (<code>v2/post/publish/video/init</code>) payload before publishing to your connected creator account.</p>
+
+        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div style="font-weight: 700;">TikTok Login Kit (OAuth 2.0)</div>
+            <div style="font-size: 0.85rem; color: var(--muted);">Scopes: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code></div>
           </div>
+          <a class="btn" id="oauthStartBtn" href="https://www.tiktok.com/v2/auth/authorize/?client_key=awbwhhrkbuh0wkp5&amp;scope=user.info.basic,video.upload,video.publish&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fkim-jae-sik.github.io%2Fantigravity-shorts-studio%2Fcallback.html&amp;state=antigravity_studio_web">Authorize with TikTok</a>
         </div>
-      </div>
-    </section>
-  </main>
+
+        <label>Saved Local Draft Queue</label>
+        <div id="queueList"></div>
+
+        <label style="margin-top: 16px;">Content Posting API v2 Request Payload Preview</label>
+        <div class="code-box" id="payloadPreview"></div>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    <div class="footer-inner">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <img src="icon.png" alt="Antigravity Shorts Studio Icon" style="width:24px; height:24px; border-radius:6px;">
-        <span>&copy; 2026 Antigravity Shorts Studio. All rights reserved.</span>
-      </div>
-      <div class="footer-links">
-        <a href="terms.html">Antigravity Shorts Studio Terms of Service</a>
-        <a href="privacy.html">Antigravity Shorts Studio Privacy Policy</a>
-        <a href="mailto:worldkjs67@gmail.com">Contact Support</a>
+    <div class="foot">
+      <div>&copy; 2026 Antigravity Shorts Studio (Operated by Jaesik Kim) &middot; Contact: <a href="mailto:worldkjs12@gmail.com" style="margin-left:4px;">worldkjs12@gmail.com</a></div>
+      <div>
+        <a href="index.html">Workspace</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const DEFAULT_QUEUE = [
-      { id: 1, title: "How Ancient Roman Concrete Heals Itself Over 2,000 Years", channel: "BuildCraft", mode: "Direct Post", privacy: "PUBLIC_TO_EVERYONE", status: "Published" },
-      { id: 2, title: "Why Suspension Bridge Cables Never Snap Under Extreme Wind", channel: "Engineering 1", mode: "Direct Post", privacy: "PUBLIC_TO_EVERYONE", status: "Published" },
-      { id: 3, title: "The Acoustic Secret Inside Ancient Greek Amphitheaters", channel: "History Vault", mode: "Inbox Draft", privacy: "SELF_ONLY", status: "Queued" }
-    ];
+    const drafts = JSON.parse(localStorage.getItem('ass_drafts_v1') || '[]');
 
-    function getQueue() {
-      try {
-        const saved = localStorage.getItem('ag_shorts_queue_v1');
-        return saved ? JSON.parse(saved) : DEFAULT_QUEUE.slice();
-      } catch (e) {
-        return DEFAULT_QUEUE.slice();
-      }
+    function switchTab(name) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+      if (btn) btn.classList.add('active');
+      if (name === 'hashtags') analyzeHashtags();
+      if (name === 'publish') { renderQueue(); renderPayloadPreview(); }
     }
 
-    function saveQueue(items) {
-      try { localStorage.setItem('ag_shorts_queue_v1', JSON.stringify(items)); } catch (e) {}
+    function updateEditorMetrics() {
+      const script = document.getElementById('scriptText').value.trim();
+      const caption = document.getElementById('captionText').value;
+      const wpm = parseInt(document.getElementById('pacingWpm').value, 10) || 145;
+      const words = script ? script.split(/\s+/).length : 0;
+      const secs = Math.round((words / wpm) * 60);
+
+      document.getElementById('mWords').textContent = words;
+      document.getElementById('mDur').textContent = secs + 's';
+      document.getElementById('mCap').textContent = `${caption.length} / 2200`;
+
+      const st = document.getElementById('mStatus');
+      if (secs === 0) { st.textContent = 'Empty'; st.className = 'v warn'; }
+      else if (secs <= 58) { st.textContent = 'Optimal'; st.className = 'v ok'; }
+      else if (secs <= 65) { st.textContent = 'Slightly Long'; st.className = 'v warn'; }
+      else { st.textContent = 'Over 60s'; st.className = 'v err'; }
+      renderPayloadPreview();
+    }
+
+    function analyzeHashtags() {
+      const caption = document.getElementById('captionText').value;
+      const matches = caption.match(/#[\w\u3131-\uD79D]+/g) || [];
+      document.getElementById('sideTagCount').textContent = matches.length;
+
+      const seen = new Set();
+      const dups = new Set();
+      matches.forEach(t => {
+        const low = t.toLowerCase();
+        if (seen.has(low)) dups.add(low);
+        seen.add(low);
+      });
+
+      const chips = document.getElementById('tagChips');
+      chips.innerHTML = matches.length
+        ? matches.map(t => `<span class="chip ${dups.has(t.toLowerCase()) ? 'dup' : ''}">${t}</span>`).join('')
+        : '<span style="color:var(--muted);font-size:0.88rem;">No hashtags detected in caption yet.</span>';
+
+      const checks = [
+        { label: `Hashtag count (${matches.length} tags — recommended 3–8)`, pass: matches.length >= 3 && matches.length <= 8, text: matches.length >= 3 && matches.length <= 8 ? 'PASS' : 'WARN' },
+        { label: `Duplicate hashtags (${dups.size} found)`, pass: dups.size === 0, text: dups.size === 0 ? 'PASS' : 'FAIL' },
+        { label: `Caption length (${caption.length} / 2,200 chars)`, pass: caption.length > 0 && caption.length <= 2200, text: caption.length <= 2200 ? 'PASS' : 'FAIL' }
+      ];
+      document.getElementById('tagChecks').innerHTML = checks.map(c =>
+        `<li><span>${c.label}</span><span class="pill ${c.text === 'PASS' ? 'pass' : c.text === 'WARN' ? 'warn' : 'fail'}">${c.text}</span></li>`
+      ).join('');
+    }
+
+    function inspectVideo(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.preload = 'metadata';
+      vid.onloadedmetadata = () => {
+        URL.revokeObjectURL(url);
+        const w = vid.videoWidth, h = vid.videoHeight, d = vid.duration;
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        const ratio = (w / h).toFixed(3);
+        const isVertical = Math.abs((w / h) - (9 / 16)) < 0.05;
+        const rows = [
+          { k: `File: ${file.name} (${mb} MB)`, p: file.size <= 500 * 1024 * 1024 ? 'pass' : 'fail', t: file.size <= 500 * 1024 * 1024 ? 'PASS' : 'TOO LARGE' },
+          { k: `Resolution: ${w} × ${h} (Aspect ratio ${ratio})`, p: isVertical ? 'pass' : 'warn', t: isVertical ? '9:16 VERTICAL' : 'NON-9:16' },
+          { k: `Duration: ${d.toFixed(1)}s`, p: d <= 60 ? 'pass' : 'warn', t: d <= 60 ? 'SHORTS READY' : '> 60s' }
+        ];
+        document.getElementById('videoChecks').innerHTML = rows.map(r =>
+          `<li><span>${r.k}</span><span class="pill ${r.p}">${r.t}</span></li>`
+        ).join('');
+      };
+      vid.src = url;
+    }
+
+    function addToQueue() {
+      const title = document.getElementById('epTitle').value.trim() || 'Untitled Short';
+      const caption = document.getElementById('captionText').value.trim();
+      drafts.unshift({ id: Date.now(), title, caption, created: new Date().toLocaleTimeString() });
+      localStorage.setItem('ass_drafts_v1', JSON.stringify(drafts.slice(0, 10)));
+      renderQueue();
+      switchTab('publish');
+    }
+
+    function removeDraft(id) {
+      const idx = drafts.findIndex(d => d.id === id);
+      if (idx >= 0) drafts.splice(idx, 1);
+      localStorage.setItem('ass_drafts_v1', JSON.stringify(drafts));
+      renderQueue();
     }
 
     function renderQueue() {
-      const items = getQueue();
-      document.getElementById('statQueueCount').textContent = items.length;
-      const qBody = document.getElementById('queueTableBody');
-      const dBody = document.getElementById('dashRecentBody');
-      qBody.innerHTML = '';
-      dBody.innerHTML = '';
+      document.getElementById('sideQueueCount').textContent = drafts.length;
+      const el = document.getElementById('queueList');
+      if (!drafts.length) {
+        el.innerHTML = '<div style="color:var(--muted);font-size:0.9rem;padding:12px 0;">No saved drafts yet. Use the Script &amp; Caption tab to save a draft.</div>';
+        return;
+      }
+      el.innerHTML = drafts.map(d => `
+        <div class="queue-item">
+          <div>
+            <div style="font-weight:600;">${d.title}</div>
+            <div style="font-size:0.82rem;color:var(--muted);">${d.caption.slice(0, 90)}${d.caption.length > 90 ? '...' : ''}</div>
+          </div>
+          <button class="btn btn-ghost" onclick="removeDraft(${d.id})">Remove</button>
+        </div>
+      `).join('');
+    }
 
-      items.forEach((item, idx) => {
-        const badgeCls = item.status === 'Published' ? 'live' : 'queued';
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${escapeHtml(item.title)}</td>
-          <td>${escapeHtml(item.channel)}</td>
-          <td>${escapeHtml(item.mode)}</td>
-          <td><code>${escapeHtml(item.privacy)}</code></td>
-          <td><span class="badge ${badgeCls}">${escapeHtml(item.status)}</span></td>
-          <td><button class="btn secondary sm" onclick="removeQueueItem(${idx})">Remove</button></td>
-        `;
-        qBody.appendChild(tr);
-
-        if (idx < 4) {
-          const dtr = document.createElement('tr');
-          dtr.innerHTML = `
-            <td>${escapeHtml(item.title)}</td>
-            <td>${escapeHtml(item.channel)}</td>
-            <td><code>${escapeHtml(item.privacy)}</code></td>
-            <td><span class="badge ${badgeCls}">${escapeHtml(item.status)}</span></td>
-          `;
-          dBody.appendChild(dtr);
+    function renderPayloadPreview() {
+      const payload = {
+        post_info: {
+          title: document.getElementById('captionText').value.trim().slice(0, 2200),
+          privacy_level: document.getElementById('privacyLevel').value,
+          disable_comment: !document.getElementById('optComment').checked,
+          disable_duet: !document.getElementById('optDuet').checked,
+          disable_stitch: !document.getElementById('optStitch').checked
+        },
+        source_info: {
+          source: "FILE_UPLOAD",
+          video_size: 15728640,
+          chunk_size: 15728640,
+          total_chunk_count: 1
         }
-      });
+      };
+      document.getElementById('payloadPreview').textContent = JSON.stringify(payload, null, 2);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    function loadSample() {
+      document.getElementById('epTitle').value = 'Why Roman Concrete Still Lasts 2,000 Years';
+      document.getElementById('scriptText').value = 'Modern steel-reinforced concrete cracks in fifty years, yet the Roman Pantheon has stood for two millennia. Scientists discovered the secret inside tiny white lime clasts left in the mix. Whenever rainwater seeps into a hairline crack, it dissolves the lime and recrystallizes to heal the concrete automatically.';
+      document.getElementById('captionText').value = 'The self-healing chemistry behind 2,000-year-old Roman concrete. #architecture #history #engineering #shorts #science';
+      updateEditorMetrics();
+      analyzeHashtags();
     }
 
-    function switchTab(name, btn) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
-      if (btn) btn.classList.add('active');
+    function copyCaption() {
+      navigator.clipboard.writeText(document.getElementById('captionText').value);
+      alert('Caption copied to clipboard.');
     }
 
-    function updateCharCount() {
-      document.getElementById('charCount').textContent = document.getElementById('cTitle').value.length;
-    }
-
-    function loadVideoPreview(evt) {
-      const file = evt.target.files[0];
-      if (!file) return;
-      const player = document.getElementById('videoPlayer');
-      const ph = document.getElementById('videoPlaceholder');
-      player.src = URL.createObjectURL(file);
-      player.style.display = 'block';
-      ph.style.display = 'none';
-      const mb = (file.size / (1024 * 1024)).toFixed(2);
-      document.getElementById('videoMeta').textContent = `Loaded: ${file.name} (${mb} MB)`;
-    }
-
-    function addToQueue(mode) {
-      const title = document.getElementById('cTitle').value.trim();
-      const channel = document.getElementById('cChannel').value;
-      const privacy = document.getElementById('cPrivacy').value;
-      const toast = document.getElementById('composerToast');
-
-      if (!title) {
-        toast.style.display = 'block';
-        toast.style.color = '#ff7b72';
-        toast.textContent = 'Please enter a video title or caption.';
-        return;
-      }
-      if (!privacy) {
-        toast.style.display = 'block';
-        toast.style.color = '#ff7b72';
-        toast.textContent = 'Please select a Privacy Level before queuing your post.';
-        return;
-      }
-
-      const items = getQueue();
-      items.unshift({ id: Date.now(), title, channel, mode, privacy, status: 'Queued' });
-      saveQueue(items);
-      renderQueue();
-      toast.style.display = 'block';
-      toast.style.color = '#7ee787';
-      toast.textContent = `Added "${title.slice(0, 60)}" to the ${channel} publish queue (${mode}, ${privacy}).`;
-    }
-
-    function removeQueueItem(idx) {
-      const items = getQueue();
-      items.splice(idx, 1);
-      saveQueue(items);
-      renderQueue();
-    }
-
+    updateEditorMetrics();
+    analyzeHashtags();
     renderQueue();
   </script>
 </body>

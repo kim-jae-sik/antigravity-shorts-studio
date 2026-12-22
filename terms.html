@@ -1,45 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antigravity Shorts Studio Terms of Service</title>
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Antigravity Shorts Studio</title>
+  <link rel="icon" type="image/png" href="icon.png" />
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0e14; color: #e6edf3; line-height: 1.7; }
-    header { border-bottom: 1px solid #262e3d; padding: 14px 24px; background: #121722; }
-    .nav { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #e6edf3; text-decoration: none; font-weight: 700; }
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8; --accent: #2dd4bf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    header { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid var(--border); padding: 14px 24px; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    main { max-width: 860px; margin: 40px auto; padding: 0 24px 60px; }
-    h1 { margin-top: 0; }
-    h2 { margin-top: 28px; color: #25f4ee; font-size: 18px; }
-    a { color: #fe2c55; }
-    footer { border-top: 1px solid #262e3d; padding: 20px 24px; color: #8b949e; font-size: 13px; text-align: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.92rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    main { max-width: 900px; margin: 36px auto; padding: 0 20px 64px; }
+    .doc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 36px 40px; }
+    h1 { margin-top: 0; font-size: 2rem; color: #fff; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    h2 { color: var(--accent); font-size: 1.25rem; margin-top: 30px; margin-bottom: 10px; }
+    p, li { color: #e2e8f0; font-size: 0.97rem; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .highlight { background: rgba(45, 212, 191, 0.08); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 18px 0; }
+    a { color: var(--accent); }
+    footer { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; text-align: center; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="index.html"><img src="icon.png" alt="Antigravity Shorts Studio Logo"><span>Antigravity Shorts Studio</span></a>
-      <a href="index.html" style="color:#8b949e; text-decoration:none; font-size:14px;">Back to Antigravity Shorts Studio</a>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="Antigravity Shorts Studio Logo" />
+        <span>Antigravity Shorts Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Studio Workspace</a>
+        <a href="terms.html" class="active">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
     </div>
   </header>
+
   <main>
-    <h1>Antigravity Shorts Studio Terms of Service</h1>
-    <p>Effective Date: December 17, 2026</p>
-    <h2>1. Purpose of Service</h2>
-    <p>Antigravity Shorts Studio provides a creator publishing platform that enables authorized account owners to organize, preview, and publish original short-form educational videos via official OAuth 2.0 and Content Posting API workflows.</p>
-    <h2>2. User Responsibilities</h2>
-    <p>Users must own or have explicit authorization for all connected creator accounts and all uploaded video content. All published videos must comply with applicable platform Terms of Service, Community Guidelines, and Music Usage Confirmation requirements.</p>
-    <h2>3. API Integration &amp; Permissions</h2>
-    <p>Antigravity Shorts Studio accesses authorized APIs strictly within the scopes explicitly granted by the user via OAuth 2.0 (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>). Users may revoke access at any time from their connected account security settings.</p>
-    <h2>4. Contact</h2>
-    <p>For questions regarding the Antigravity Shorts Studio Terms of Service, contact <a href="mailto:worldkjs67@gmail.com">worldkjs67@gmail.com</a>.</p>
+    <article class="doc">
+      <h1>Terms of Service for Antigravity Shorts Studio</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 22, 2026 &nbsp;|&nbsp;
+        <strong>Last Updated:</strong> December 22, 2026 &nbsp;|&nbsp;
+        <strong>Application:</strong> Antigravity Shorts Studio
+      </div>
+
+      <div class="highlight">
+        <strong>Identity of the Operator:</strong> Throughout these Terms of Service, <strong>"we"</strong>, <strong>"us"</strong>, and <strong>"our"</strong> refer exclusively to <strong>Jaesik Kim</strong>, the individual developer and operator of <strong>Antigravity Shorts Studio</strong> (available at <a href="https://kim-jae-sik.github.io/antigravity-shorts-studio/">https://kim-jae-sik.github.io/antigravity-shorts-studio/</a>).
+      </div>
+
+      <h2>1. Definitions and Acceptance of Terms</h2>
+      <p>By accessing or using <strong>Antigravity Shorts Studio</strong> (the "App" or "Service"), you agree to be bound by these Terms of Service ("Terms") and our <a href="privacy.html">Privacy Policy</a>. If you do not agree to these Terms, you must not use Antigravity Shorts Studio.</p>
+      <ul>
+        <li><strong>"Antigravity Shorts Studio"</strong> refers to the creator web application for short-form video script drafting, metadata/hashtag validation, video specification checking, and authorized TikTok publishing.</li>
+        <li><strong>"We", "us", and "our"</strong> refer to Jaesik Kim, the sole operator of Antigravity Shorts Studio.</li>
+        <li><strong>"You" or "User"</strong> refers to any individual or creator who accesses or uses Antigravity Shorts Studio.</li>
+      </ul>
+
+      <h2>2. Eligibility</h2>
+      <p>You must be at least 13 years old (or the minimum legal age required to use TikTok in your country of residence) and have the legal capacity to enter into these Terms. If you connect a TikTok account, you represent that you are the authorized owner or manager of that account.</p>
+
+      <h2>3. Description of the Service</h2>
+      <p>Antigravity Shorts Studio provides browser-based tools for short-form video creators, including:</p>
+      <ul>
+        <li>A script, caption, and reading-time editor tailored for vertical 60-second short-form videos.</li>
+        <li>A hashtag and metadata validator for TikTok publishing standards.</li>
+        <li>A client-side video specification inspector (resolution, 9:16 aspect ratio, duration, and file size).</li>
+        <li>Optional integration with the official TikTok Login Kit and TikTok Content Posting API to upload drafts or publish original videos directly to your authorized TikTok account.</li>
+      </ul>
+
+      <h2>4. TikTok Integration and User Content</h2>
+      <p>You retain full ownership of all scripts, captions, metadata, and video files ("User Content") that you create or submit through Antigravity Shorts Studio. When you choose to publish or upload User Content to TikTok:</p>
+      <ul>
+        <li>You are solely responsible for ensuring that your User Content complies with all applicable laws, copyright/intellectual property rights, and TikTok's Community Guidelines and Terms of Service.</li>
+        <li>Antigravity Shorts Studio acts only as a technical publishing tool on your behalf upon your explicit instruction.</li>
+        <li>You may disconnect your TikTok account and revoke OAuth permissions at any time via TikTok's account settings.</li>
+      </ul>
+
+      <h2>5. Prohibited Conduct</h2>
+      <p>When using Antigravity Shorts Studio, you agree not to:</p>
+      <ul>
+        <li>Upload or publish unlawful, infringing, defamatory, deceptive, or harmful content.</li>
+        <li>Attempt to bypass TikTok API rate limits, security controls, or platform policies.</li>
+        <li>Reverse engineer, disrupt, or misuse the App or its underlying infrastructure.</li>
+        <li>Use Antigravity Shorts Studio to spam, manipulate engagement, or impersonate any person or brand.</li>
+      </ul>
+
+      <h2>6. Intellectual Property</h2>
+      <p>All software code, user interface designs, branding, and original documentation of <strong>Antigravity Shorts Studio</strong> are the intellectual property of Jaesik Kim. "TikTok" and related trademarks are the property of TikTok Inc. / ByteDance; Antigravity Shorts Studio is an independent third-party application and is not affiliated with, endorsed by, or sponsored by TikTok.</p>
+
+      <h2>7. Disclaimer of Warranties</h2>
+      <p>Antigravity Shorts Studio is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not guarantee uninterrupted availability of third-party APIs such as TikTok.</p>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, Jaesik Kim (operator of Antigravity Shorts Studio) shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, revenue, or account access arising out of or related to your use of the Service.</p>
+
+      <h2>9. Indemnification</h2>
+      <p>You agree to indemnify and hold harmless Jaesik Kim and Antigravity Shorts Studio from any claims, liabilities, damages, or expenses arising from your User Content, your violation of these Terms, or your violation of any third-party rights or TikTok policies.</p>
+
+      <h2>10. Termination</h2>
+      <p>We reserve the right to suspend or terminate access to Antigravity Shorts Studio at any time if you violate these Terms or if required to comply with applicable law or third-party API requirements. You may stop using the Service at any time.</p>
+
+      <h2>11. Governing Law</h2>
+      <p>These Terms are governed by and construed in accordance with the laws of the Republic of Korea, without regard to conflict-of-law principles.</p>
+
+      <h2>12. Changes to These Terms</h2>
+      <p>We may modify these Terms from time to time. Updated Terms will be posted on this page with an updated "Last Updated" date. Continued use of Antigravity Shorts Studio after changes take effect constitutes your acceptance of the revised Terms.</p>
+
+      <h2>13. Contact Information</h2>
+      <p>For questions regarding these Terms of Service or <strong>Antigravity Shorts Studio</strong>, please contact:</p>
+      <ul>
+        <li><strong>Operator:</strong> Jaesik Kim (Antigravity Shorts Studio)</li>
+        <li><strong>Email:</strong> <a href="mailto:worldkjs12@gmail.com">worldkjs12@gmail.com</a></li>
+        <li><strong>Website:</strong> <a href="https://kim-jae-sik.github.io/antigravity-shorts-studio/">https://kim-jae-sik.github.io/antigravity-shorts-studio/</a></li>
+      </ul>
+    </article>
   </main>
+
   <footer>
-    &copy; 2026 Antigravity Shorts Studio &middot; <a href="privacy.html">Antigravity Shorts Studio Privacy Policy</a>
+    <p>&copy; 2026 Antigravity Shorts Studio (Operated by Jaesik Kim). All rights reserved.</p>
+    <p>
+      <a href="index.html">Studio Workspace</a> |
+      <a href="terms.html">Terms of Service</a> |
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
   </footer>
 </body>
 </html>
