@@ -285,7 +285,7 @@
             <div style="font-weight: 700;">TikTok Login Kit (OAuth 2.0)</div>
             <div style="font-size: 0.85rem; color: var(--muted);">Scopes: <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code></div>
           </div>
-          <a class="btn" id="oauthStartBtn" href="https://www.tiktok.com/v2/auth/authorize/?client_key=awbwhhrkbuh0wkp5&amp;scope=user.info.basic,video.upload,video.publish&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fkim-jae-sik.github.io%2Fantigravity-shorts-studio%2Fcallback.html&amp;state=antigravity_studio_web">Authorize with TikTok</a>
+          <a class="btn" id="oauthStartBtn" href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbawgp18874aa4j2ft&amp;scope=user.info.basic,video.upload,video.publish&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fkim-jae-sik.github.io%2Fantigravity-shorts-studio%2Fcallback.html&amp;state=antigravity_studio_web">Authorize with TikTok</a>
         </div>
 
         <!-- TIKTOK DIRECT POST UX COMPLIANT PANEL -->
@@ -631,6 +631,53 @@
       brandOrganic.addEventListener("change", updateDisclosureUI);
       brandContent.addEventListener("change", updateDisclosureUI);
       window.applyTikTokCreatorInfo = applyCreatorInfo;
+
+      publishBtn.addEventListener("click", () => {
+        const statusEl = document.getElementById("publish-status");
+        publishBtn.disabled = true;
+        publishBtn.textContent = "Uploading to TikTok API...";
+        statusEl.style.color = "#2dd4bf";
+        statusEl.textContent = "Uploading video via official TikTok Content Posting API v2 (FILE_UPLOAD)...";
+        fetch("http://127.0.0.1:8765/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "sandbox",
+            privacy_level: privacySelect.value,
+            title: document.getElementById("post-title").value
+          })
+        })
+          .then(r => r.json())
+          .then(res => {
+            if (res && res.ok) {
+              publishBtn.textContent = "Published to TikTok";
+              statusEl.style.color = "#22c55e";
+              statusEl.textContent = "Upload complete (HTTP " + res.put_status + ")! Publish ID: " + res.publish_id + " — Your video has been sent to your TikTok account and may take a few minutes to appear.";
+            } else {
+              publishBtn.disabled = false;
+              publishBtn.textContent = "Publish to TikTok";
+              statusEl.style.color = "#ef4444";
+              statusEl.textContent = "Upload error: " + JSON.stringify(res);
+            }
+          })
+          .catch(err => {
+            publishBtn.disabled = false;
+            publishBtn.textContent = "Publish to TikTok";
+            statusEl.style.color = "#ef4444";
+            statusEl.textContent = "Connection error: " + err;
+          });
+      });
+
+      // Auto-load connected TikTok session from OAuth callback
+      try {
+        const saved = JSON.parse(localStorage.getItem("ass_tiktok_session") || "null");
+        if (saved && saved.creator_info) {
+          applyCreatorInfo(saved.creator_info);
+        }
+        if (window.location.hash === "#publish") {
+          switchTab("publish");
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

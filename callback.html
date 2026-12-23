@@ -42,7 +42,25 @@
     const code = params.get('code');
     const err = params.get('error');
     const box = document.getElementById('codeBox');
-    if (code) { box.textContent = code; }
+    if (code) {
+      box.textContent = 'Authorization code received. Exchanging token & fetching creator profile...';
+      fetch('http://127.0.0.1:8765/api/exchange', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, mode: 'sandbox' })
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.ok) {
+            localStorage.setItem('ass_tiktok_session', JSON.stringify(data));
+            box.textContent = 'Connected to TikTok as ' + (data.creator_info?.creator_nickname || data.username) + ' (scopes: ' + (data.scope || 'user.info.basic,video.upload,video.publish') + '). Redirecting to studio...';
+            setTimeout(() => { window.location.href = 'index.html#publish'; }, 1500);
+          } else {
+            box.textContent = code + '\n\n(Bridge note: ' + JSON.stringify(data) + ')';
+          }
+        })
+        .catch(() => { box.textContent = code; });
+    }
     else if (err) { box.textContent = 'Error: ' + err + ' — ' + (params.get('error_description') || ''); }
     else { box.textContent = 'No authorization code present in URL. Start OAuth from Antigravity Shorts Studio.'; }
   </script>
