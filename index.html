@@ -234,17 +234,19 @@
           <div>
             <label for="privacyLevel">TikTok Privacy Level</label>
             <select id="privacyLevel" onchange="renderPayloadPreview()">
-              <option value="PUBLIC_TO_EVERYONE" selected>Public to Everyone</option>
+              <option value="" selected disabled>-- Select privacy level --</option>
+              <option value="PUBLIC_TO_EVERYONE">Everyone</option>
               <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
-              <option value="SELF_ONLY">Private (Only Me)</option>
+              <option value="FOLLOWER_OF_CREATOR">Followers</option>
+              <option value="SELF_ONLY">Only me</option>
             </select>
           </div>
           <div>
             <label for="interactionOpts">Interaction Controls</label>
             <div style="display:flex; gap:14px; padding-top:8px; font-size:0.9rem;">
-              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optComment" checked onchange="renderPayloadPreview()"> Comments</label>
-              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optDuet" checked onchange="renderPayloadPreview()"> Duet</label>
-              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optStitch" checked onchange="renderPayloadPreview()"> Stitch</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optComment" onchange="renderPayloadPreview()"> Comment</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optDuet" onchange="renderPayloadPreview()"> Duet</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:400;"><input type="checkbox" id="optStitch" onchange="renderPayloadPreview()"> Stitch</label>
             </div>
           </div>
         </div>
@@ -285,6 +287,87 @@
           </div>
           <a class="btn" id="oauthStartBtn" href="https://www.tiktok.com/v2/auth/authorize/?client_key=awbwhhrkbuh0wkp5&amp;scope=user.info.basic,video.upload,video.publish&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fkim-jae-sik.github.io%2Fantigravity-shorts-studio%2Fcallback.html&amp;state=antigravity_studio_web">Authorize with TikTok</a>
         </div>
+
+        <!-- TIKTOK DIRECT POST UX COMPLIANT PANEL -->
+        <section id="tiktok-direct-post-panel" style="padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);margin-bottom:20px;">
+          <h3 style="margin:0 0 12px;font-size:1.1rem;">Publish to TikTok (Direct Post)</h3>
+
+          <!-- 1. Connected Creator Info (from /v2/post/publish/creator_info/query/) -->
+          <div id="creator-info-box" style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:16px;">
+            <img id="creator-avatar" src="icon.png" alt="Creator Avatar" width="36" height="36" style="border-radius:50%;object-fit:cover;">
+            <div>
+              <div style="font-size:12px;color:var(--muted);">Posting as (via <code>creator_info/query</code>)</div>
+              <strong id="creator-nickname" style="font-size:14px;">Not connected</strong>
+            </div>
+          </div>
+
+          <!-- 2. Video Preview (no added watermark) -->
+          <div style="margin-bottom:16px;">
+            <video id="post-video-preview" controls playsinline style="width:100%;max-height:280px;background:#000;border-radius:8px;"></video>
+            <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Review your video before publishing. No platform watermark is added.</p>
+          </div>
+
+          <!-- 3. Caption / Title -->
+          <label for="post-title">Caption</label>
+          <textarea id="post-title" rows="3" maxlength="2200" placeholder="Enter your video caption and hashtags..." style="min-height:80px;margin-bottom:16px;"></textarea>
+
+          <!-- 4. Privacy Level (MUST have NO default selection) -->
+          <label for="privacy-level">Who can watch this video <span style="color:#ef4444;">*</span></label>
+          <select id="privacy-level" required style="margin-bottom:16px;">
+            <option value="" selected disabled>-- Select privacy level --</option>
+            <option value="PUBLIC_TO_EVERYONE">Everyone</option>
+            <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+            <option value="FOLLOWER_OF_CREATOR">Followers</option>
+            <option value="SELF_ONLY">Only me</option>
+          </select>
+
+          <!-- 5. Interaction Settings (MUST be unchecked by default) -->
+          <fieldset style="border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 16px;">
+            <legend style="font-weight:600;font-size:13px;color:var(--muted);padding:0 6px;">Allow users to</legend>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-weight:400;color:var(--text);">
+              <input type="checkbox" id="allow-comment"> Comment
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-weight:400;color:var(--text);">
+              <input type="checkbox" id="allow-duet"> Duet
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:400;color:var(--text);">
+              <input type="checkbox" id="allow-stitch"> Stitch
+            </label>
+          </fieldset>
+
+          <!-- 6. Commercial Content Disclosure (MUST default to OFF) -->
+          <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:16px;background:rgba(15,23,42,0.45);">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--text);cursor:pointer;margin-bottom:0;">
+              <input type="checkbox" id="disclosure-toggle">
+              Disclose video content
+            </label>
+            <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Turn on to disclose that this video promotes goods or services in exchange for something of value.</p>
+
+            <div id="disclosure-options" style="display:none;margin-top:10px;padding-left:4px;">
+              <label style="display:block;font-size:13px;font-weight:400;color:var(--text);margin-bottom:6px;">
+                <input type="checkbox" id="brand-organic"> <strong>Your brand</strong> — Promoting yourself or your own business
+              </label>
+              <label style="display:block;font-size:13px;font-weight:400;color:var(--text);">
+                <input type="checkbox" id="brand-content"> <strong>Branded content</strong> — Paid partnership with a third party
+              </label>
+              <p id="disclosure-hint" style="display:none;margin:8px 0 0;font-size:12px;color:var(--accent);"></p>
+            </div>
+          </div>
+
+          <!-- 7. Mandatory Consent Declaration -->
+          <p id="consent-declaration" style="font-size:12px;line-height:1.5;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:10px 12px;border-radius:8px;margin-bottom:14px;">
+            By posting, you agree to TikTok's
+            <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Music Usage Confirmation</a>.
+          </p>
+
+          <!-- 8. Publish Button & Status Notice -->
+          <button id="publish-btn" type="button" disabled style="width:100%;padding:12px;border:none;border-radius:8px;background:var(--accent);color:#042f2e;font-weight:700;font-size:15px;cursor:not-allowed;opacity:0.45;">
+            Publish to TikTok
+          </button>
+          <p id="publish-status" style="margin:10px 0 0;font-size:12px;color:var(--muted);">
+            After publishing, it may take a few minutes for your video to appear on your TikTok profile.
+          </p>
+        </section>
 
         <label>Saved Local Draft Queue</label>
         <div id="queueList"></div>
@@ -458,6 +541,97 @@
     updateEditorMetrics();
     analyzeHashtags();
     renderQueue();
+  </script>
+  <script>
+    (function () {
+      const PRIVACY_LABELS = {
+        PUBLIC_TO_EVERYONE: "Everyone",
+        MUTUAL_FOLLOW_FRIENDS: "Friends",
+        FOLLOWER_OF_CREATOR: "Followers",
+        SELF_ONLY: "Only me"
+      };
+
+      const privacySelect = document.getElementById("privacy-level");
+      const allowComment = document.getElementById("allow-comment");
+      const allowDuet = document.getElementById("allow-duet");
+      const allowStitch = document.getElementById("allow-stitch");
+      const disclosureToggle = document.getElementById("disclosure-toggle");
+      const disclosureOptions = document.getElementById("disclosure-options");
+      const brandOrganic = document.getElementById("brand-organic");
+      const brandContent = document.getElementById("brand-content");
+      const disclosureHint = document.getElementById("disclosure-hint");
+      const consentEl = document.getElementById("consent-declaration");
+      const publishBtn = document.getElementById("publish-btn");
+
+      function applyCreatorInfo(data) {
+        document.getElementById("creator-nickname").textContent = data.creator_nickname || "Connected Creator";
+        if (data.creator_avatar_url) {
+          document.getElementById("creator-avatar").src = data.creator_avatar_url;
+        }
+        privacySelect.innerHTML = '<option value="" selected disabled>-- Select privacy level --</option>';
+        (data.privacy_level_options || []).forEach(opt => {
+          const el = document.createElement("option");
+          el.value = opt;
+          el.textContent = PRIVACY_LABELS[opt] || opt;
+          privacySelect.appendChild(el);
+        });
+        allowComment.disabled = !!data.comment_disabled;
+        allowDuet.disabled = !!data.duet_disabled;
+        allowStitch.disabled = !!data.stitch_disabled;
+        if (allowComment.disabled) allowComment.checked = false;
+        if (allowDuet.disabled) allowDuet.checked = false;
+        if (allowStitch.disabled) allowStitch.checked = false;
+        validateForm();
+      }
+
+      function updateDisclosureUI() {
+        const on = disclosureToggle.checked;
+        disclosureOptions.style.display = on ? "block" : "none";
+        if (!on) {
+          brandOrganic.checked = false;
+          brandContent.checked = false;
+          disclosureHint.style.display = "none";
+          consentEl.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Music Usage Confirmation</a>.';
+        } else {
+          const isOrganic = brandOrganic.checked;
+          const isBranded = brandContent.checked;
+          const selfOnlyOption = privacySelect.querySelector('option[value="SELF_ONLY"]');
+          if (selfOnlyOption) {
+            selfOnlyOption.disabled = isBranded;
+            if (isBranded && privacySelect.value === "SELF_ONLY") {
+              privacySelect.value = "";
+            }
+          }
+          if (isBranded) {
+            disclosureHint.textContent = "Your video will be labeled as 'Paid partnership'.";
+            disclosureHint.style.display = "block";
+            consentEl.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Music Usage Confirmation</a>.';
+          } else if (isOrganic) {
+            disclosureHint.textContent = "Your video will be labeled as 'Promotional content'.";
+            disclosureHint.style.display = "block";
+            consentEl.innerHTML = 'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Music Usage Confirmation</a>.';
+          } else {
+            disclosureHint.style.display = "none";
+          }
+        }
+        validateForm();
+      }
+
+      function validateForm() {
+        const hasPrivacy = Boolean(privacySelect.value);
+        const disclosureValid = !disclosureToggle.checked || brandOrganic.checked || brandContent.checked;
+        const canPublish = hasPrivacy && disclosureValid;
+        publishBtn.disabled = !canPublish;
+        publishBtn.style.opacity = canPublish ? "1" : "0.45";
+        publishBtn.style.cursor = canPublish ? "pointer" : "not-allowed";
+      }
+
+      privacySelect.addEventListener("change", validateForm);
+      disclosureToggle.addEventListener("change", updateDisclosureUI);
+      brandOrganic.addEventListener("change", updateDisclosureUI);
+      brandContent.addEventListener("change", updateDisclosureUI);
+      window.applyTikTokCreatorInfo = applyCreatorInfo;
+    })();
   </script>
 </body>
 </html>
